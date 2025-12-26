@@ -1,85 +1,53 @@
-# Anime Watchlist Application
+# PAL (Personal Anime List) 🍿
 
-This project is a cross-platform (Windows, Android, iOS) application for managing your personal anime watchlist. It is built with a Python FastAPI backend and a Flutter frontend.
+**PAL** is a standalone, cross-platform anime tracking application built with **Flutter**. It allows you to manage your anime watchlist locally on your device with full privacy and offline support.
 
-## Features
+> **Note:** This project previously used a Python backend but has been fully migrated to a standalone Flutter app.
 
-- **Watchlist Management**: View your entire watchlist in a filterable, sortable list.
-- **Search**: Search for new anime using the Jikan API.
-- **Add to List**: Add anime to your list with a specific status (e.g., 'Watching', 'Completed').
-- **Recommendations**: Get personalized anime recommendations based on your favorite, high-rated shows.
-- **Filter & Sort**: Filter your watchlist by status and minimum score.
-- **Export**: Export your entire watchlist to a MyAnimeList-compatible `export.xml` file.
+## 🌟 Features
 
-## How to Run
+*   **Track Your Anime:** Mark anime as specific statuses (Planning, Watching, Completed, etc.).
+*   **Live Search:** Instantly filter your local list.
+*   **Global Search:** Search the entire internet (Jikan API) to discover new anime.
+*   **Smart Recommendations:** Get personalized suggestions based on your highest-rated genres.
+*   **Offline Mode:** Your data is stored locally. Images are cached for offline viewing.
+*   **Import/Export:** Full support for MyAnimeList XML format. Move your data anywhere.
+*   **Cross-Platform:** Runs natively on **Windows Desktop** and **Android**.
 
-### 1. Backend (FastAPI)
+## 🚀 How to Run (User)
 
-The backend server is required for the application to function.
+### Windows
+1.  Go to `frontend/build/windows/runner/Release/`.
+2.  Run **`PAL.exe`**.
 
-1.  **Navigate to the backend directory:**
-    ```bash
-    cd backend
-    ```
+### Android
+1.  Install the `.apk` file located at `frontend/build/app/outputs/flutter-apk/app-release.apk`.
 
-2.  **Activate the Python virtual environment:**
-    - On Windows:
-      ```bash
-      .\.venv\Scripts\activate
-      ```
-    - On macOS/Linux:
-      ```bash
-      source .venv/bin/activate
-      ```
+## 🛠️ How to Build (Developer)
 
-3.  **Install dependencies:**
-    If you are setting this up for the first time, install the required packages.
-    ```bash
-    pip install -r requirements.txt
-    ```
+**Prerequisites:** [Flutter SDK](https://flutter.dev/docs/get-started/install) installed.
 
-4.  **Run the server:**
-    ```bash
-    uvicorn main:app --reload
-    ```
-    The server will start on `http://127.0.0.1:8000`.
+### 1. Setup
+```bash
+cd frontend
+flutter pub get
+```
 
-### 2. Frontend (Flutter)
+### 2. Build for Windows
+```bash
+flutter build windows --release
+```
+*Output: `frontend/build/windows/runner/Release/PAL.exe`*
 
-The Flutter application is the user interface.
+### 3. Build for Android
+(Requires Android Studio & SDK)
+```bash
+flutter build apk --release
+```
+*Output: `frontend/build/app/outputs/flutter-apk/app-release.apk`*
 
-1.  **Ensure you have the Flutter SDK installed.**
-
-2.  **Navigate to the frontend directory:**
-    ```bash
-    cd frontend
-    ```
-
-3.  **Get dependencies:**
-    ```bash
-    flutter pub get
-    ```
-
-4.  **Run the application:**
-    - Open a simulator or connect a device.
-    - Select the target device (e.g., Windows, Android, iOS).
-    - Run the app:
-      ```bash
-      flutter run
-      ```
-    - Or, to run on a specific platform:
-      ```bash
-      flutter run -d windows
-      # flutter run -d chrome
-      # flutter run
-      ```
-
-## How to Use the Application
-
-- **Home Screen**: Your current watchlist is displayed here. Use the icons in the app bar to:
-    - **Filter**: Filter by status and score.
-    - **Recommendations**: View suggested anime.
-    - **Refresh**: Reload the watchlist.
-- **Add Anime**: Click the `+` button to go to the Search screen.
-- **Search Screen**: Type a title and hit search. Tap the `+` on any result to add it to your list.
-- **Side Menu**: Open the side menu (drawer) to find options like **"Export to XML"** and **"About"**.
+## 📂 Project Structure
+*   `frontend/lib`: Main application source code (Dart).
+*   `frontend/android`: Android-specific configuration.
+*   `frontend/windows`: Windows-specific configuration.
+*   `backend/`: (Legacy) Python prototype, no longer required.
